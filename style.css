@@ -1,0 +1,225 @@
+/* IMPORTS */
+@font-face {
+    font-family: "Montserrat";
+    src: url("font/Montserrat/static/Montserrat-Medium.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Montserrat";
+    src: url("font/Montserrat/static/Montserrat-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Fraunces";
+    src: url("font/Fraunces/static/Fraunces_72pt-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* RESET */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+img{
+    max-width: 100%;
+    display: block;
+}
+
+button{
+    font: inherit;
+    color: inherit;
+}
+
+/* VARIABLES */
+:root{
+    /* COLORS */
+    --green-500: hsl(158, 36%, 37%);
+    --green-700: hsl(158, 42%, 18%);
+    --green-900: hsl(158, 36%, 10%);
+    --black: hsl(212, 21%, 14%);
+    --grey: hsl(228, 12%, 48%);
+    --cream: hsl(30, 38%, 92%);
+    --white: hsl(0, 0%, 100%);
+
+    /* TYPOGRAPHY */
+    --ff-base: "Montserrat", sans-serif;
+    --ff-accent: "Fraunces", serif;
+
+    --fs-xs: 0.75rem;
+    --fs-sm: 0.875rem;
+    --fs-base: 1rem;
+    --fs-2xl: 2.5rem;
+
+    --fw-regular: 500;
+    --fw-bold: 700;
+
+    --lh-loose: 2;
+    --tracking-wide: 0.3em;
+
+    /* SPACING */
+    --space-xs: 0.5rem;
+    --space-sm: 0.75rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+
+    /* RADIUS */
+    --radius-sm: 0.5rem;
+    --radius-md: 1rem;
+}
+
+/* BASE STYLES */
+
+body{
+    background-color: var(--cream);
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: var(--space-md);
+
+    font-family: var(--ff-base);
+}
+
+h1,
+.price{
+    font-family: var(--ff-accent);
+}
+
+h1{
+    font-size: var(--fs-2xl);
+    font-weight: var(--fw-bold);
+    color: var(--black);
+    line-height: 1;
+}
+
+p{
+    color: var(--grey);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-loose);
+}
+
+main{
+    background-color: var(--white);
+    width: 100%;
+    max-width: 800px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.content{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-lg);
+    padding: var(--space-2xl);
+}
+
+@media (min-width: 600px){
+    main{
+        display: flex;
+    }
+
+    main > picture,
+    .content{
+        flex: 1 1 50%;
+        min-width: 0;
+    }
+
+    main > picture > img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .content{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--space-2xl);
+}
+}
+
+/* SECTIONS */
+
+.label{
+    font-size: var(--fs-md);
+    font-weight: var(--fw-regular);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--grey);
+}
+
+.price{
+    color: var(--green-500);
+    font-size: var(--fs-2xl);
+    font-weight: var(--fw-bold);
+    line-height: 1;
+}
+
+.price-container{
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.original-price{
+    color: var(--grey);
+    font-size: var(--fs-sm);
+    text-decoration: line-through;
+}
+
+/* COMPONENT */
+
+.btn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    padding: var(--space-lg) var(--space-xl);
+    background-color: var(--green-500);
+    color: var(--white);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-bold);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color 300ms ease, transform 150ms ease;
+}
+
+.btn:hover{
+    background-color: var(--green-700);
+}
+
+.btn:focus-visible{
+    outline: 2px solid var(--green-900);
+    outline-offset: 3px;
+}
+
+.btn:active{
+    background-color: var(--green-900);
+    transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce){
+    *,
+    *::before,
+    *::after{
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
